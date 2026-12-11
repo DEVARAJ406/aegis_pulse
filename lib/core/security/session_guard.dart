@@ -101,6 +101,7 @@ class SessionGuard extends ChangeNotifier {
   BehavioralFeatureVector? _lastRealVector;
 
   bool _isInitialized = false;
+  bool _enableNativeBridge = true;
   bool _biometricsEnabled = false;
   bool _nativeShieldEnabled = false;
   int _guestDurationMinutes = 30;
@@ -173,8 +174,11 @@ class SessionGuard extends ChangeNotifier {
     bool loadInstalledApps = true,
     bool loadDatasetAssets = true,
     bool attachNativeTelemetry = true,
+    bool enableNativeBridge = true,
+    bool startTelemetry = true,
   }) async {
     if (_isInitialized) return;
+    _enableNativeBridge = enableNativeBridge;
     _dataset = loadDatasetAssets
         ? await BenchmarkDataset.loadFromAssets()
         : BenchmarkDataset.fallback();
@@ -215,8 +219,10 @@ class SessionGuard extends ChangeNotifier {
       await refreshAppsAndPermissions();
     }
 
-    telemetryCollector.start();
-    if (attachNativeTelemetry) {
+    if (startTelemetry) {
+      telemetryCollector.start();
+    }
+    if (attachNativeTelemetry && _enableNativeBridge) {
       _nativeTelemetrySub = nativeBridge.nativeTelemetryStream.listen(
         telemetryCollector.ingestNativeTelemetry,
         onError: (_) {},
@@ -675,6 +681,7 @@ class SessionGuard extends ChangeNotifier {
   }
 
   Future<void> _syncNativeBridge() async {
+    if (!_enableNativeBridge) return;
     final guarded = _guardedRules.values
         .where((r) => r.isGuarded)
         .map((r) => r.packageName)
