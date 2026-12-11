@@ -1,0 +1,67 @@
+name: Build AegisPulse Release APK & AAB
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    name: Test, Train TFLite & Build Android APK + AAB
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python & generate TFLite model
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install TensorFlow CPU & compile .tflite model
+        run: |
+          pip install --quiet numpy tensorflow-cpu
+          python3 scripts/generate_tflite_model.py
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Generate Android runner & patch AegisPulse config
+        run: |
+          flutter create --platforms=android --org com.aegispulse --project-name aegis_pulse .
+          python3 scripts/configure_android.py
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze Dart code
+        run: flutter analyze --no-fatal-infos
+
+      - name: Run unit & widget tests
+        run: flutter test
+
+      - name: Build Release APK & Play Store AAB
+        run: |
+          flutter build apk --release
+          flutter build appbundle --release
+
+      - name: Upload Release APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: aegispulse-release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+
+      - name: Upload Play Store AAB Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: aegispulse-release-aab
+          path: build/app/outputs/bundle/release/app-release.aab

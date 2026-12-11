@@ -1,0 +1,14 @@
+.dart_tool/
+.packages
+build/
+__pycache__/
+*.pyc
+.flutter-plugins
+.flutter-plugins-dependencies
+.idea/
+*.iml
+android/app/aegispulse-release.jks
+android/app/aegispulse-upload-key.jks
+android/key.properties
+android/.gradle/
+android/local.properties

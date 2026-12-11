@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AegisPulse</string>
+    <string name="aegis_accessibility_description">AegisPulse uses anonymous interaction timing (keystroke rhythm, tap duration, and scroll speed) strictly on-device to detect unauthorized phone snatching. No text, passwords, or screen content are ever read or stored.</string>
+</resources>
