@@ -211,6 +211,7 @@ class SessionGuard extends ChangeNotifier {
     telemetryCollector.start();
     _nativeTelemetrySub = nativeBridge.nativeTelemetryStream.listen(
       telemetryCollector.ingestNativeTelemetry,
+      onError: (_) {},
     );
 
     _isInitialized = true;
@@ -415,6 +416,8 @@ class SessionGuard extends ChangeNotifier {
         '3 failed attempts -> ${cooldownDurationSeconds}s cooldown',
         _lastInference.smoothedScorePercent,
       );
+      notifyListeners();
+      return PinCheckOutcome.cooldownActive;
     } else {
       await _logEvent(
         'PIN_FAILED_ATTEMPT',
@@ -572,8 +575,10 @@ class SessionGuard extends ChangeNotifier {
   // Viva Evaluation Lab Helpers
   void injectIntruderProfile(IntruderProfile profile) {
     if (profile.samples.isEmpty) return;
-    // Inject samples rapidly to demonstrate immediate EMA drop & step-up freeze
-    for (final sample in profile.samples) {
+    // Inject up to 3 consecutive attacker windows to demonstrate EMA drop & step-up freeze
+    final rounds = profile.samples.length >= 3 ? profile.samples.length : 3;
+    for (var i = 0; i < rounds; i++) {
+      final sample = profile.samples[i % profile.samples.length];
       processFeatureWindow(sample, isSyntheticSimulation: true);
       if (_state == SessionState.stepUpLocked) break;
     }

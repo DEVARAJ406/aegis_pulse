@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:aegis_pulse/core/ml/benchmark_dataset.dart';
@@ -24,6 +25,8 @@ void main() {
     expect(find.text('AegisPulse Enrollment'), findsOneWidget);
     expect(find.text('Master Identity & Biometrics'), findsOneWidget);
 
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
     guard.dispose();
   });
 
@@ -52,6 +55,8 @@ void main() {
     expect(find.text('AegisPulse'), findsOneWidget);
     expect(find.text('OS Background App Guard'), findsOneWidget);
 
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
     guard.dispose();
   });
 }

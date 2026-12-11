@@ -74,6 +74,14 @@ class BenchmarkDataset {
               values: [0.12, 0.08, 0.11, 0.09, 0.89, 0.04, 0.14, 0.29, 0.84, 0.81, 0.11, 0.14],
               source: 'synthetic_intruder',
             ),
+            BehavioralFeatureVector(
+              values: [0.14, 0.09, 0.10, 0.08, 0.92, 0.03, 0.13, 0.31, 0.87, 0.85, 0.10, 0.12],
+              source: 'synthetic_intruder',
+            ),
+            BehavioralFeatureVector(
+              values: [0.11, 0.07, 0.12, 0.10, 0.88, 0.05, 0.15, 0.28, 0.82, 0.79, 0.12, 0.15],
+              source: 'synthetic_intruder',
+            ),
           ],
         ),
         IntruderProfile(
@@ -85,6 +93,14 @@ class BenchmarkDataset {
               values: [0.74, 0.58, 0.69, 0.61, 0.22, 0.41, 0.79, 0.91, 0.92, 0.94, 0.78, 0.21],
               source: 'synthetic_intruder',
             ),
+            BehavioralFeatureVector(
+              values: [0.77, 0.62, 0.72, 0.64, 0.20, 0.44, 0.82, 0.89, 0.90, 0.91, 0.81, 0.19],
+              source: 'synthetic_intruder',
+            ),
+            BehavioralFeatureVector(
+              values: [0.72, 0.55, 0.68, 0.59, 0.24, 0.39, 0.76, 0.93, 0.94, 0.95, 0.76, 0.22],
+              source: 'synthetic_intruder',
+            ),
           ],
         ),
         IntruderProfile(
@@ -94,6 +110,14 @@ class BenchmarkDataset {
           samples: [
             BehavioralFeatureVector(
               values: [0.61, 0.83, 0.76, 0.88, 0.28, 0.79, 0.66, 0.74, 0.77, 0.86, 0.91, 0.73],
+              source: 'synthetic_intruder',
+            ),
+            BehavioralFeatureVector(
+              values: [0.59, 0.86, 0.79, 0.91, 0.25, 0.82, 0.69, 0.77, 0.79, 0.89, 0.93, 0.76],
+              source: 'synthetic_intruder',
+            ),
+            BehavioralFeatureVector(
+              values: [0.63, 0.81, 0.74, 0.85, 0.30, 0.75, 0.64, 0.72, 0.75, 0.84, 0.89, 0.71],
               source: 'synthetic_intruder',
             ),
           ],
