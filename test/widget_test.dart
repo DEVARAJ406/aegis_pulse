@@ -17,7 +17,12 @@ void main() {
       mlEngine: AegisTfliteEngine(),
       nativeBridge: AegisNativeBridge(),
     );
-    await guard.initialize(tryLoadTflite: false, loadInstalledApps: false);
+    await guard.initialize(
+      tryLoadTflite: false,
+      loadInstalledApps: false,
+      loadDatasetAssets: false,
+      attachNativeTelemetry: false,
+    );
 
     await tester.pumpWidget(AegisPulseApp(sessionGuard: guard, autoInitialize: false));
     await tester.pumpAndSettle();
@@ -37,7 +42,12 @@ void main() {
       mlEngine: AegisTfliteEngine(),
       nativeBridge: AegisNativeBridge(),
     );
-    await guard.initialize(tryLoadTflite: false, loadInstalledApps: false);
+    await guard.initialize(
+      tryLoadTflite: false,
+      loadInstalledApps: false,
+      loadDatasetAssets: false,
+      attachNativeTelemetry: false,
+    );
     final dataset = BenchmarkDataset.fallback();
     await guard.completeOnboarding(
       masterPin: '1234',

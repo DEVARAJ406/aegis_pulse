@@ -168,9 +168,16 @@ class SessionGuard extends ChangeNotifier {
   List<VaultSecretItem> get vaultSecrets => List.unmodifiable(_vaultSecrets);
   BehavioralFeatureVector? get lastVector => _lastRealVector;
 
-  Future<void> initialize({bool tryLoadTflite = true, bool loadInstalledApps = true}) async {
+  Future<void> initialize({
+    bool tryLoadTflite = true,
+    bool loadInstalledApps = true,
+    bool loadDatasetAssets = true,
+    bool attachNativeTelemetry = true,
+  }) async {
     if (_isInitialized) return;
-    _dataset = await BenchmarkDataset.loadFromAssets();
+    _dataset = loadDatasetAssets
+        ? await BenchmarkDataset.loadFromAssets()
+        : BenchmarkDataset.fallback();
     await mlEngine.initialize(tryLoadTflite: tryLoadTflite);
 
     final dbKey = await secureStorage.getOrCreateDatabaseKey();
@@ -209,10 +216,12 @@ class SessionGuard extends ChangeNotifier {
     }
 
     telemetryCollector.start();
-    _nativeTelemetrySub = nativeBridge.nativeTelemetryStream.listen(
-      telemetryCollector.ingestNativeTelemetry,
-      onError: (_) {},
-    );
+    if (attachNativeTelemetry) {
+      _nativeTelemetrySub = nativeBridge.nativeTelemetryStream.listen(
+        telemetryCollector.ingestNativeTelemetry,
+        onError: (_) {},
+      );
+    }
 
     _isInitialized = true;
     await _syncNativeBridge();
