@@ -150,8 +150,7 @@ class SessionGuard extends ChangeNotifier {
   bool get biometricsEnabled => _biometricsEnabled;
   bool get nativeShieldEnabled => _nativeShieldEnabled;
   int get guestDurationMinutes => _guestDurationMinutes;
-  Duration? get guestRemaining =>
-      _guestExpiresAt == null ? null : _guestExpiresAt!.difference(DateTime.now());
+  Duration? get guestRemaining => _guestExpiresAt?.difference(DateTime.now());
   int get failedAttempts => _failedAttempts;
   int get cooldownRemainingSeconds {
     if (_cooldownUntil == null) return 0;
@@ -671,7 +670,7 @@ class SessionGuard extends ChangeNotifier {
         .map((r) => r.packageName)
         .toList();
 
-    await nativeBridge.syncSecurityConfig(
+    await nativeBridge.syncProtectionState(
       securityState: _state.wireName,
       trustScore: trustScore,
       guardedPackages: guarded,
