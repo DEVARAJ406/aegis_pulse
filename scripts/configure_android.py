@@ -228,6 +228,15 @@ subprojects {
     path.write_text(text, encoding="utf-8")
 
 
+def patch_gradle_properties(path: Path) -> None:
+    text = path.read_text(encoding="utf-8") if path.exists() else ""
+    if "android.uniquePackageNames" not in text:
+        if text and not text.endswith("\n"):
+            text += "\n"
+        text += "android.uniquePackageNames=false\n"
+        path.write_text(text, encoding="utf-8")
+
+
 def cleanup_boilerplate_kotlin(kotlin_root: Path) -> None:
     for stray in kotlin_root.rglob("MainActivity.kt"):
         if "com\\aegispulse\\zeroauth" not in str(stray) and "com/aegispulse/zeroauth" not in str(stray):
@@ -254,6 +263,8 @@ def main() -> None:
         patch_root_gradle_kts(root_kts)
     elif root_groovy.exists():
         patch_root_gradle_groovy(root_groovy)
+
+    patch_gradle_properties(android_dir / "gradle.properties")
 
     kotlin_dir = android_dir / "app" / "src" / "main" / "kotlin"
     if kotlin_dir.exists():
